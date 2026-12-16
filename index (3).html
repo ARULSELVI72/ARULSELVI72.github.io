@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arul Selvi ML | Cloud &amp; Full Stack Developer</title>
+<meta name="description" content="Portfolio of Arul Selvi ML, an AWS-certified aspiring cloud engineer and full-stack developer working with Django, PostgreSQL and AWS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070f1c; --bg2:#0b1830; --card:rgba(255,255,255,.045); --line:rgba(160,200,255,.16);
+  --ink:#eaf2fc; --muted:#9db3cc; --amber:#ffb347; --cyan:#4fd1e8; --blue:#4c8dff;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(40rem 30rem at 85% -5%,rgba(76,141,255,.28),transparent 60%),
+             radial-gradient(34rem 28rem at -5% 25%,rgba(79,209,232,.14),transparent 60%),
+             radial-gradient(30rem 24rem at 90% 70%,rgba(255,179,71,.10),transparent 60%)}
+a{color:var(--cyan)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(7,15,28,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:.85rem 0;gap:1rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:800;color:var(--ink);text-decoration:none}
+.mono-box{width:2.2rem;height:2.2rem;border-radius:.6rem;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#04101f;display:grid;place-items:center;font-size:.95rem}
+nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.97rem}
+nav ul a:hover{color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:5rem 0 3rem}
+.badge{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--line);background:var(--card);border-radius:2rem;padding:.35rem 1rem;font-size:.92rem;margin-bottom:1.5rem}
+.badge i{width:.55rem;height:.55rem;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 .6rem rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,7vw,5rem);line-height:1;letter-spacing:-.035em;margin:0 0 1.2rem}
+h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 45%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--mono);font-size:1.15rem;color:var(--amber);min-height:1.8rem;margin:0 0 1rem}
+.role::after{content:"▍";animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);font-size:1.15rem;max-width:34rem;margin:0 0 2rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:.6rem;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);transition:transform .15s,border-color .15s}
+.btn.primary{background:linear-gradient(135deg,var(--amber),#ff8a3d);border:0;color:#1a0e00}
+.btn:hover{transform:translateY(-3px);border-color:var(--cyan)}
+
+.term{border:1px solid var(--line);border-radius:1rem;background:rgba(5,12,24,.85);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(76,141,255,.15);overflow:hidden;font-family:var(--mono);font-size:.88rem}
+.term .bar{display:flex;gap:.45rem;padding:.7rem 1rem;border-bottom:1px solid var(--line);align-items:center;color:var(--muted)}
+.term .bar i{width:.7rem;height:.7rem;border-radius:50%;background:#ff5f57}
+.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:.6rem}
+.term pre{margin:0;padding:1.1rem 1.2rem;white-space:pre-wrap;line-height:1.7;min-height:15rem}
+.c-p{color:var(--cyan)}.c-g{color:#3ddc84}.c-a{color:var(--amber)}.c-m{color:var(--muted)}
+
+.marquee{overflow:hidden;border-block:1px solid var(--line);margin:1.5rem 0;padding:1rem 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:3rem;width:max-content;animation:slide 28s linear infinite;font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--muted)}
+.track span::before{content:"✦";color:var(--amber);margin-right:3rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:2.5rem 0 1rem}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:1rem;padding:1.3rem}
+.stat b{display:block;font-family:var(--display);font-size:2.5rem;line-height:1.1;background:linear-gradient(100deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.95rem}
+
+section{padding:4.5rem 0 1rem}
+h2{font-family:var(--display);font-size:2.3rem;letter-spacing:-.025em;margin:0 0 .5rem}
+.sub{color:var(--muted);margin:0 0 2.2rem;max-width:36rem}
+h3{font-family:var(--display);font-size:1.25rem;margin:0 0 .2rem}
+
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem}
+.glass{border:1px solid var(--line);background:var(--card);border-radius:1rem;padding:1.4rem 1.6rem}
+.facts{margin:0;align-self:start}
+.facts dt{color:var(--muted);font-size:.9rem;font-weight:600}
+.facts dd{margin:0 0 .9rem}.facts dd:last-child{margin:0}
+
+.timeline{position:relative;padding-left:2rem;display:grid;gap:1.3rem}
+.timeline::before{content:"";position:absolute;left:.45rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--cyan),var(--blue),var(--amber))}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-1.85rem;top:1.7rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--bg);border:3px solid var(--amber);box-shadow:0 0 14px var(--amber)}
+.job .head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.7rem}
+.co{color:var(--cyan);font-weight:600}
+.when{color:var(--muted);font-size:.93rem;font-family:var(--mono);text-align:right}
+.job ul,.card ul{margin:0;padding-left:1.1rem}
+li{margin-bottom:.4rem}
+
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.card{border:1px solid var(--line);background:var(--card);border-radius:1.1rem;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.cover{height:7.5rem;display:grid;place-items:center;font-family:var(--mono);font-size:.95rem;color:#fff;letter-spacing:.02em}
+.cover.a{background:linear-gradient(135deg,#1d4ed8,#06b6d4)}
+.cover.b{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.card .body{padding:1.5rem;display:flex;flex-direction:column;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 1rem}
+.chips span{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:2rem;padding:.12rem .75rem;font-size:.86rem;color:var(--ink)}
+.card a.go{margin-top:auto;padding-top:1rem;font-weight:600;text-decoration:none}
+
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.skills .chips{margin-bottom:0}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;list-style:none;padding:0;margin:0}
+.certs li{margin:0;border:1px solid var(--line);background:var(--card);border-radius:.7rem;padding:.75rem 1rem;display:flex;justify-content:space-between;gap:1rem}
+.certs li span{color:var(--muted);font-family:var(--mono);font-size:.88rem}
+.certs li.star{grid-column:1/-1;border-color:var(--amber);background:rgba(255,179,71,.09);font-weight:600}
+
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.repo{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:.9rem;padding:1.1rem 1.3rem;transition:transform .2s,border-color .2s}
+.repo:hover{transform:translateY(-4px);border-color:var(--blue)}
+.repo b{font-family:var(--mono);font-size:.95rem;color:var(--cyan)}
+.repo p{margin:.4rem 0 .5rem;color:var(--muted);font-size:.93rem}
+.repo small{color:var(--amber);font-family:var(--mono)}
+
+.contact{position:relative;border:1px solid var(--line);border-radius:1.4rem;padding:3.5rem 2.5rem;margin:5rem 0 2rem;text-align:center;background:linear-gradient(160deg,rgba(76,141,255,.18),rgba(79,209,232,.06) 50%,rgba(255,179,71,.10))}
+.contact h2{font-size:clamp(2rem,5vw,3rem)}
+.contact p{color:var(--muted);max-width:30rem;margin:0 auto 1.8rem}
+.contact .btns{justify-content:center}
+footer{padding:1rem 0 2.5rem;color:var(--muted);font-size:.92rem;text-align:center}
+
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track,.badge i,.role::after{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+@media (max-width:52rem){
+  .hero,.about,.projects,.skills,.certs,.repos{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.hero{padding-top:3rem}.when{text-align:left}.contact{padding:2.5rem 1.4rem}
+}
+
+/* --- extra polish --- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--amber))}
+.clouds{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.clouds svg{position:absolute;fill:rgba(160,200,255,.06);animation:drift linear infinite}
+.clouds svg:nth-child(1){width:22rem;top:12%;left:-25rem;animation-duration:70s}
+.clouds svg:nth-child(2){width:14rem;top:48%;left:-18rem;animation-duration:95s;animation-delay:-30s}
+.clouds svg:nth-child(3){width:18rem;top:78%;left:-22rem;animation-duration:80s;animation-delay:-55s}
+@keyframes drift{to{transform:translateX(calc(100vw + 50rem))}}
+.me{display:flex;align-items:center;gap:1.1rem;margin-bottom:1.6rem}
+.ring{position:relative;width:5.6rem;height:5.6rem;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,var(--cyan),var(--blue),var(--amber),var(--cyan));animation:spin 7s linear infinite;flex:none}
+.ring .in{width:100%;height:100%;border-radius:50%;background:var(--bg);display:grid;place-items:center;animation:spin 7s linear infinite reverse;overflow:hidden;font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--cyan)}
+.ring img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.me .badge{margin:0}
+h2::after{content:"";display:block;width:3.2rem;height:4px;border-radius:4px;margin-top:.6rem;background:linear-gradient(90deg,var(--cyan),var(--amber))}
+.contact h2::after{margin-inline:auto}
+.card,.glass,.stat,.repo{position:relative;--mx:50%;--my:50%}
+.card::after,.glass::after,.stat::after,.repo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(18rem circle at var(--mx) var(--my),rgba(79,209,232,.16),transparent 60%)}
+.card:hover::after,.glass:hover::after,.stat:hover::after,.repo:hover::after{opacity:1}
+.btn.primary{box-shadow:0 8px 30px rgba(255,150,60,.35)}
+.certs li.star{box-shadow:0 0 28px rgba(255,179,71,.18)}
+.stat b{filter:drop-shadow(0 0 18px rgba(76,141,255,.35))}
+@media (prefers-reduced-motion:reduce){.ring,.ring .in,.clouds svg{animation:none}}
+@media (max-width:52rem){.me{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="progress" id="bar"></div>
+<div class="clouds" aria-hidden="true"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M52 38H14C6 38 1 32 1 26c0-6 4-11 10-12C12 6 19 1 27 1c7 0 13 4 16 10 8 0 14 6 14 13s-5 14-5 14z"/></svg><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M52 38H14C6 38 1 32 1 26c0-6 4-11 10-12C12 6 19 1 27 1c7 0 13 4 16 10 8 0 14 6 14 13s-5 14-5 14z"/></svg><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M52 38H14C6 38 1 32 1 26c0-6 4-11 10-12C12 6 19 1 27 1c7 0 13 4 16 10 8 0 14 6 14 13s-5 14-5 14z"/></svg></div>
+<header class="top"><div class="wrap">
+  <nav aria-label="Main">
+    <a class="logo" href="#top"><span class="mono-box">AS</span>Arul Selvi ML</a>
+    <ul>
+      <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li><li><a href="#github">GitHub</a></li><li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="me">
+        <div class="ring"><div class="in"><img src="https://avatars.githubusercontent.com/u/249409841?v=4&s=200" alt="Arul Selvi ML" width="90" height="90" onerror="this.parentNode.textContent='AS'"></div></div>
+        <div class="badge"><i></i>Open to internships and entry-level roles</div>
+      </div>
+      <h1>Hi, I'm Arul Selvi. I build for the <span class="grad">cloud</span>.</h1>
+      <p class="role" id="role" aria-label="AWS-certified cloud engineer, full-stack developer, Django developer"></p>
+      <p class="lead">Computer science student with three internships and seven credentials. I build Django and PostgreSQL apps and deploy them on AWS.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View my projects</a>
+        <a class="btn" href="https://github.com/ARULSELVI72" rel="noopener">GitHub profile</a>
+      </div>
+    </div>
+    <div class="term" role="img" aria-label="Terminal animation showing a deployment to AWS S3">
+      <div class="bar"><i></i><i></i><i></i><span>deploy.sh</span></div>
+      <pre id="term"></pre>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span>AWS</span><span>Django</span><span>PostgreSQL</span><span>Python</span><span>Docker</span><span>Linux</span><span>REST APIs</span><span>Git</span>
+    <span>AWS</span><span>Django</span><span>PostgreSQL</span><span>Python</span><span>Docker</span><span>Linux</span><span>REST APIs</span><span>Git</span>
+  </div></div>
+
+  <div class="stats rv">
+    <div class="stat"><b data-n="3">0</b><span>Internships completed</span></div>
+    <div class="stat"><b data-n="7">0</b><span>Cloud and tech certifications</span></div>
+    <div class="stat"><b data-n="8.76" data-d="2">0</b><span>CGPA, B.E. Computer Science</span></div>
+    <div class="stat"><b data-n="5" data-s="+">0</b><span>REST API endpoints shipped</span></div>
+  </div>
+
+  <section id="about" class="rv">
+    <h2>About me</h2>
+    <p class="sub">Student, builder and cloud enthusiast from Tamil Nadu.</p>
+    <div class="about">
+      <div>
+        <p>My three internships covered AWS cloud labs, Django and PostgreSQL development, and responsive web design. I want to build scalable, production-grade cloud infrastructure.</p>
+        <p>I care about how software is tested, deployed and kept running as much as how it looks. That is why I paired my development work with AWS training and the AWS Certified AI Practitioner credential.</p>
+      </div>
+      <dl class="glass facts">
+        <dt>Education</dt><dd>B.E. Computer Science, St. Joseph's College of Engineering, Chennai (expected 2028)</dd>
+        <dt>Location</dt><dd>Tamil Nadu, India</dd>
+        <dt>Languages</dt><dd>English, Tamil</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 class="rv">Experience</h2>
+    <p class="sub rv">Three internships across full-stack, cloud and front-end work.</p>
+    <div class="timeline">
+      <article class="job glass rv">
+        <div class="head"><div><h3>Full Stack Developer Intern</h3><div class="co">Pinesphere Solutions Pvt. Ltd.</div></div><div class="when">Jun 2026 to Jul 2026<br>Coimbatore</div></div>
+        <ul>
+          <li>Built a full-stack Podcast Episode Tracker with Django, PostgreSQL and HTML/CSS, improving data management efficiency by 30% and cutting manual data handling by 25%.</li>
+          <li>Designed and integrated 5+ REST API endpoints between frontend and backend, boosting application performance by 20%.</li>
+          <li>Took part in 10+ code reviews and daily agile stand-ups, using version control and production deployment practices.</li>
+        </ul>
+      </article>
+      <article class="job glass rv">
+        <div class="head"><div><h3>Cloud Computing Intern</h3><div class="co">AK InfoPark</div></div><div class="when">Dec 2025<br>Nagercoil</div></div>
+        <ul>
+          <li>Completed 5+ hands-on AWS labs on compute and storage allocation and deployment workflows.</li>
+          <li>Helped cut infrastructure management overhead by 20% through efficient AWS service configuration.</li>
+          <li>Studied three core cloud pillars (scalability, security and cost optimization) and applied them in live lab exercises.</li>
+        </ul>
+      </article>
+      <article class="job glass rv">
+        <div class="head"><div><h3>Web Development Intern</h3><div class="co">CodeBind Technology</div></div><div class="when">Jun 2025<br>Chennai</div></div>
+        <ul>
+          <li>Built a fully responsive web app in HTML, CSS and JavaScript with 100% cross-device compatibility, reducing UI rendering inconsistencies by 25%.</li>
+          <li>Resolved 15+ functional and UI issues before release.</li>
+          <li>Applied structured layout systems across 4+ screen sizes, improving cross-browser consistency and maintainability by 20%.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="rv">Projects</h2>
+    <p class="sub rv">Things I built, tested and deployed.</p>
+    <div class="projects">
+      <article class="card rv">
+        <div class="cover a">Django + PostgreSQL</div>
+        <div class="body">
+          <h3>Podcast Episode Tracker</h3>
+          <div class="chips"><span>Django</span><span>PostgreSQL</span><span>HTML/CSS</span></div>
+          <ul>
+            <li>Designed the database schema and Django backend to track episodes, listening status and release schedules.</li>
+            <li>Implemented CRUD operations and form validation, with 100% data accuracy across 100+ test records.</li>
+            <li>Tested across multiple browsers and fixed 15+ functional and UI issues before deployment.</li>
+          </ul>
+          <a class="go" href="https://github.com/ARULSELVI72/podcast-tracker" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="cover b">AWS S3 static hosting</div>
+        <div class="body">
+          <h3>Cloud Portfolio Deployment</h3>
+          <div class="chips"><span>AWS S3</span><span>Static hosting</span></div>
+          <ul>
+            <li>Configured static website hosting on AWS S3 with public access, reaching 99.9% uptime.</li>
+            <li>Optimized cloud resource allocation and hosting architecture, reducing infrastructure management overhead by 20%.</li>
+            <li>Streamlined the deployment pipeline with AWS-native tools, cutting hosting setup time by 30%.</li>
+          </ul>
+          <a class="go" href="https://github.com/ARULSELVI72/my-portfolioaws" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="rv">Skills and certifications</h2>
+    <p class="sub rv">The tools I use and the credentials behind them.</p>
+    <div class="skills">
+      <div class="glass rv"><h3>Programming and web</h3><div class="chips"><span>Java</span><span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Django</span><span>Flask</span><span>REST APIs</span></div></div>
+      <div class="glass rv"><h3>Databases and cloud</h3><div class="chips"><span>AWS</span><span>PostgreSQL</span><span>MySQL</span><span>Docker</span><span>Linux</span><span>Git</span><span>GitHub</span></div></div>
+      <div class="glass rv"><h3>Fundamentals</h3><div class="chips"><span>OOP</span><span>DBMS</span><span>Data structures</span><span>Algorithms</span></div></div>
+    </div>
+    <h3 class="rv" style="margin:2.5rem 0 1rem">Certifications</h3>
+    <ul class="certs rv">
+      <li class="star">AWS Certified AI Practitioner<span>2026</span></li>
+      <li>AWS Cloud Quest: Cloud Practitioner<span>2025</span></li>
+      <li>AWS Academy Graduate: Cloud and Generative AI Foundations<span>2025</span></li>
+      <li>AWS Educate Training<span>2025</span></li>
+      <li>NPTEL: Software Testing<span>2025</span></li>
+      <li>NPTEL: Python for Data Science<span>2024</span></li>
+      <li>Networking Basics, Cisco<span>2025</span></li>
+    </ul>
+  </section>
+
+  <section id="github" class="rv">
+    <h2>Latest on GitHub</h2>
+    <p class="sub">My most recently updated public repositories, loaded live from GitHub.</p>
+    <div class="repos" id="repos"><a class="repo" href="https://github.com/ARULSELVI72?tab=repositories" rel="noopener"><b>See all repositories</b><p>Open my GitHub profile.</p></a></div>
+  </section>
+
+  <section id="contact" class="contact rv">
+    <h2>Let's build something together</h2>
+    <p>I'm looking for cloud and full-stack opportunities. Send me a message and I'll reply as soon as I can.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:arulmeena72@gmail.com">arulmeena72@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/arul-selvi-ml-980321332" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/ARULSELVI72" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Arul Selvi ML</footer>
+
+<script>
+(function(){
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Typing role */
+  var roles=['AWS-certified cloud engineer','Full-stack developer','Django + PostgreSQL builder'],el=document.getElementById('role'),ri=0,ci=0,del=false;
+  function type(){
+    var w=roles[ri];
+    if(calm){el.textContent=roles[0];return;}
+    el.textContent=w.slice(0,ci);
+    if(!del&&ci<w.length){ci++;setTimeout(type,70);}
+    else if(!del){del=true;setTimeout(type,1400);}
+    else if(ci>0){ci--;setTimeout(type,35);}
+    else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300);}
+  }
+  type();
+
+  /* Terminal */
+  var lines=[
+    '<span class="c-p">$</span> git push origin main',
+    '<span class="c-m">Enumerating objects... done.</span>',
+    '<span class="c-p">$</span> aws s3 sync . s3://my-portfolio',
+    '<span class="c-g">upload:</span> index.html to s3://my-portfolio',
+    '<span class="c-p">$</span> python manage.py test',
+    '<span class="c-g">Ran 15 tests ... OK</span>',
+    '<span class="c-a">Deployed.</span> Site is live.'
+  ],t=document.getElementById('term'),li=0;
+  function show(){
+    if(li<lines.length){t.innerHTML+=(li?'\n':'')+lines[li++];setTimeout(show,calm?0:650);}
+  }
+  show();
+
+  /* Reveal on scroll + counters */
+  function count(n){
+    var to=parseFloat(n.dataset.n),d=+n.dataset.d||0,s=n.dataset.s||'';
+    if(calm){n.textContent=to.toFixed(d)+s;return;}
+    var st=null;
+    (function f(ts){st=st||ts;var p=Math.min((ts-st)/1200,1);n.textContent=(to*p).toFixed(d)+s;if(p<1)requestAnimationFrame(f);})(performance.now());
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-n]').forEach(count);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(x){io.observe(x);});
+
+
+  /* Scroll progress */
+  var bar=document.getElementById('bar');
+  addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+
+  /* Cursor spotlight on cards */
+  document.addEventListener('pointermove',function(e){
+    var c=e.target.closest&&e.target.closest('.card,.glass,.stat,.repo');
+    if(!c)return;var r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+
+  /* Live GitHub repos (falls back to the static link if the request fails) */
+  fetch('https://api.github.com/users/ARULSELVI72/repos?sort=updated&per_page=12')
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(list){
+      var box=document.getElementById('repos'),out='';
+      list.filter(function(r){return !r.fork;}).slice(0,6).forEach(function(r){
+        var d=(r.description||'No description yet').replace(/[<>&]/g,'');
+        out+='<a class="repo" href="'+r.html_url+'" rel="noopener"><b>'+r.name.replace(/[<>&]/g,'')+'</b><p>'+d+'</p><small>'+(r.language||'')+'</small></a>';
+      });
+      if(out)box.innerHTML=out;
+    }).catch(function(){});
+})();
+</script>
+</body>
+</html>
